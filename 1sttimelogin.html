@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>i-Student Portal | First Time Login</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="1sttimelogin.css">
+    
+    <style>
+        :root {
+            --brand-purple: #4b2a85;
+            --brand-purple-hover: #3a2068;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background: url('images/image1.jpg') no-repeat center center fixed;
+            background-size: cover;
+            min-height: 100vh;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.55);
+            z-index: 0;
+        }
+
+        .container {
+            position: relative;
+            z-index: 1;
+            padding: 20px;
+        }
+
+        /* Glassmorphism Card */
+        .setup-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 40px;
+            border-radius: 20px;
+            width: 100%;
+            max-width: 400px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .logo-area {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .logo-area img {
+            width: 180px;
+            margin-bottom: 15px;
+        }
+
+        .setup-title {
+            font-weight: 800;
+            color: #2d2d2d;
+            letter-spacing: -0.5px;
+            margin-bottom: 5px;
+        }
+
+        /* Form Styling */
+        .form-label {
+            font-size: 0.75rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            color: #666;
+            margin-bottom: 8px;
+            letter-spacing: 0.5px;
+        }
+
+        .input-group {
+            background: #f8f9fa;
+            border: 1px solid #e0e0e0;
+            border-radius: 10px;
+            overflow: hidden;
+            transition: 0.3s;
+        }
+
+        .input-group:focus-within {
+            border-color: var(--brand-purple);
+            box-shadow: 0 0 0 3px rgba(75, 42, 133, 0.1);
+        }
+
+        .input-group-text {
+            background: transparent;
+            border: none;
+            color: var(--brand-purple);
+            padding-left: 15px;
+        }
+
+        .form-control {
+            background: transparent;
+            border: none;
+            padding: 12px;
+            font-size: 0.95rem;
+        }
+
+        .form-control:focus {
+            background: transparent;
+            box-shadow: none;
+        }
+
+        .btn-setup {
+            background: var(--brand-purple);
+            border: none;
+            color: white;
+            padding: 14px;
+            border-radius: 10px;
+            font-weight: 700;
+            transition: 0.3s;
+            margin-top: 10px;
+        }
+
+        .btn-setup:hover {
+            background: var(--brand-purple-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(75, 42, 133, 0.3);
+            color: white;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: #888;
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 600;
+            transition: 0.2s;
+            margin-top: 25px;
+        }
+
+        .back-link:hover {
+            color: var(--brand-purple);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="overlay"></div>
+
+    <div class="container d-flex justify-content-center align-items-center min-vh-100">
+        <div class="setup-card">
+            
+            <div class="logo-area">
+                <img src="images/image2.png" alt="University Logo">
+                <h4 class="setup-title">First Time Login</h4>
+                <p class="text-muted small">Initialize your student account to proceed</p>
+            </div>
+
+            <form id="setupForm">
+                <div class="mb-3">
+                    <label class="form-label">Student ID</label>
+                    <div class="input-group">
+                        <span class="input-group-text"><i class="bi bi-card-text"></i></span>
+                        <input type="text" class="form-control" placeholder="Enter ID (e.g. 202XXXXX)" required>
+                    </div>
+                </div>
+
+                <div class="mb-4">
+                    <label class="form-label">University Email</label>
+                    <div class="input-group">
+                        <span class="input-group-text"><i class="bi bi-envelope-at"></i></span>
+                        <input type="email" class="form-control" placeholder="student@university.edu" required>
+                    </div>
+                </div>
+
+                <button type="submit" id="submitBtn" class="btn btn-setup w-100">
+                    Initialize Account
+                </button>
+            </form>
+
+            <div class="text-center">
+                <a href="index.html" class="back-link">
+                    <i class="bi bi-arrow-left"></i> Back to Login
+                </a>
+            </div>
+            
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('setupForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const btn = document.getElementById('submitBtn');
+            
+            // UI feedback
+            btn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Processing...';
+            btn.disabled = true;
+
+            setTimeout(() => {
+                alert('Account initialized successfully! A temporary password has been sent to your university email.');
+                window.location.href = 'index.html';
+            }, 1500);
+        });
+    </script>
+</body>
+</html>

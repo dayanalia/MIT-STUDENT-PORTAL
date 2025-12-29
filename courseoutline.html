@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Course Outline | MIT Student Portal</title>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="courseoutline.css">
+
+    <style>
+        :root {
+            --bg-color:#f4f1ee;
+            --card-bg:#ffffff;
+            --accent:#eb7c6e;
+            --accent-dark:#d95c3e;
+            --text-main:#2d2d2d;
+            --text-sub:#757575;
+            --sidebar-width: 260px;
+        }
+
+        body {
+            margin:0;
+            font-family:'Segoe UI', Roboto, sans-serif;
+            background: var(--bg-color);
+            display:flex;
+            color: var(--text-main);
+        }
+
+        /* ================= SIDEBAR ================= */
+        .sidebar { width: var(--sidebar-width); margin: 20px; }
+        .sidebar-card {
+            position: sticky; top: 20px; height: calc(100vh - 40px);
+            background: var(--card-bg); border-radius: 24px; padding: 30px 20px;
+            display: flex; flex-direction: column; box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+
+        .profile-section { text-align: center; padding-bottom: 20px; border-bottom: 1px solid #f0f0f0; }
+        .profile-img {
+            width: 85px; height: 85px; border-radius: 50%; overflow: hidden;
+            margin: 0 auto 15px; border: 2px solid var(--accent); padding: 3px; background: white;
+        }
+        .profile-img img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
+        .student-name { margin: 0; font-size: 1.1rem; font-weight: 700; }
+        .student-role { font-size: 0.8rem; color: var(--text-sub); }
+
+        .nav-label { font-size: 0.7rem; font-weight: 800; color: #bbb; text-transform: uppercase; margin: 25px 0 10px 10px; letter-spacing: 1px;}
+        .menu-card { text-decoration: none; padding: 12px 18px; border-radius: 12px; display: flex; align-items: center; gap: 12px; font-weight: 600; font-size: 0.9rem; color: var(--text-sub); transition: 0.2s; }
+        .menu-card:hover { background: #fff5f4; color: var(--accent); }
+        .menu-card.active { background: var(--accent); color: white; box-shadow: 0 4px 12px rgba(235, 124, 110, 0.3); }
+
+        .logout-btn { margin-top: auto; padding: 12px; border-radius: 12px; background: #f9f9f9; font-weight: 700; text-decoration: none; color: #cc4444; display: flex; justify-content: center; gap: 8px; }
+
+        /* ================= MAIN CONTENT ================= */
+        .main-content { flex-grow: 1; padding: 40px 60px; display: flex; flex-direction: column; }
+
+        .header { display: flex; justify-content: space-between; align-items: flex-end; width: 100%; margin-bottom: 30px; }
+        .header h1 { margin: 0; font-size: 1.8rem; font-weight: 800; }
+        .mit-logo { width: 160px; }
+
+        /* UPDATED: Shorter Hero Banner (240px) */
+        .hero-banner {
+            width: 100%;
+            height: 240px; 
+            border-radius: 28px;
+            background: linear-gradient(rgba(0,0,0,0.2), rgba(0,0,0,0.6)), url('images/image6.webp');
+            background-size: cover;
+            background-position: center;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: flex-end;
+            padding: 35px;
+            box-sizing: border-box;
+            color: white;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.06);
+        }
+
+        .hero-text h2 { 
+            margin: 0; 
+            font-size: 2.2rem; 
+            font-weight: 800; 
+            text-shadow: 0 3px 8px rgba(0,0,0,0.4); 
+            line-height: 1.1;
+        }
+        .hero-text p { 
+            margin: 8px 0 0; 
+            font-size: 1rem; 
+            opacity: 0.9; 
+            max-width: 500px;
+        }
+
+        .course-container {
+            background: white;
+            border-radius: 24px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+
+        .course-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .course-table th {
+            text-align: left;
+            padding: 15px;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-sub);
+            border-bottom: 2px solid #f4f1ee;
+        }
+
+        .course-table td {
+            padding: 15px;
+            border-bottom: 1px solid #f4f1ee;
+            font-size: 0.95rem;
+            color: var(--text-main);
+            font-weight: 500;
+        }
+
+        .semester-head {
+            background-color: #fcfaf8;
+            color: var(--accent-dark);
+            font-weight: 800 !important;
+            font-size: 0.85rem !important;
+            letter-spacing: 0.5px;
+        }
+
+        .code-badge {
+            background: #f0f0f0;
+            padding: 4px 8px;
+            border-radius: 6px;
+            font-family: monospace;
+            font-weight: 700;
+            color: #555;
+        }
+
+        .credit-badge {
+            background: rgba(235, 124, 110, 0.1);
+            color: var(--accent-dark);
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 0.85rem;
+        }
+
+        .course-table tr:hover td {
+            background-color: #fffaf9;
+        }
+
+        @media(max-width:1100px){
+            .hero-banner { height: 200px; padding: 25px; }
+            .hero-text h2 { font-size: 1.8rem; }
+        }
+
+        @media(max-width:900px){
+            .main-content { padding: 20px; }
+            .sidebar { display: none; }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="sidebar">
+    <div class="sidebar-card">
+        <div class="profile-section">
+            <div class="profile-img">
+                <img src="images/image3.jpg" alt="Profile">
+            </div>
+            <p class="student-name">Go Youn-Jung</p>
+            <p class="student-role">IT260 Student</p>
+        </div>
+
+        <div class="nav-label">Academic</div>
+        <a href="dashboard.html" class="menu-card"><i class="bi bi-grid-fill"></i>Dashboard</a>
+        <a href="courseoutline.html" class="menu-card active"><i class="bi bi-bar-chart"></i>Course Outline</a>
+        
+        <div class="nav-label">Services</div>
+        <a href="https://engage.mit.edu/login_only" class="menu-card"><i class="bi bi-envelope"></i>Email Student</a>
+        <a href="studentcard.html" class="menu-card"><i class="bi bi-person-badge"></i>Student Card</a>
+        <a href="applyleave.html" class="menu-card"><i class="bi bi-calendar-event"></i>Apply Leave</a>
+
+        <a href="logout.html" class="logout-btn"><i class="bi bi-box-arrow-left"></i> Log out</a>
+    </div>
+</div>
+
+<div class="main-content">
+
+    <div class="header">
+        <div>
+            <h1>Academic Curriculum</h1>
+            <p style="color: #999; margin: 5px 0 0 0; font-size: 0.9rem;">Bachelor of Information Technology (IT260)</p>
+        </div>
+        <img src="images/image2.png" class="mit-logo" alt="MIT Logo">
+    </div>
+
+    <div class="hero-banner">
+        <div class="hero-text">
+            <h2>Course Roadmap</h2>
+            <p>Explore your academic pathway from foundation modules to advanced engineering.</p>
+        </div>
+    </div>
+
+    <div class="course-container">
+        <table class="course-table">
+            <thead>
+                <tr>
+                    <th>Code</th>
+                    <th>Subject Description</th>
+                    <th>Credit Units</th>
+                    <th>Term</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td colspan="4" class="semester-head"><i class="bi bi-bookmark-fill"></i> YEAR 1 - SEMESTER 1</td></tr>
+                <tr><td><span class="code-badge">IT101</span></td><td>Introduction to IT</td><td><span class="credit-badge">3.0</span></td><td>1</td></tr>
+                <tr><td><span class="code-badge">IT102</span></td><td>Computer Fundamentals</td><td><span class="credit-badge">3.0</span></td><td>1</td></tr>
+                <tr><td><span class="code-badge">MA101</span></td><td>Mathematics I</td><td><span class="credit-badge">3.0</span></td><td>1</td></tr>
+                <tr><td><span class="code-badge">ENG11</span></td><td>Academic English I</td><td><span class="credit-badge">2.0</span></td><td>1</td></tr>
+                <tr><td><span class="code-badge">HUM10</span></td><td>Ethics in Computing</td><td><span class="credit-badge">3.0</span></td><td>1</td></tr>
+                <tr><td><span class="code-badge">IT103</span></td><td>Logic Formulation</td><td><span class="credit-badge">3.0</span></td><td>1</td></tr>
+                <tr><td><span class="code-badge">IT104</span></td><td>Discrete Structures</td><td><span class="credit-badge">3.0</span></td><td>1</td></tr>
+                <tr><td><span class="code-badge">PE101</span></td><td>Physical Education 1</td><td><span class="credit-badge">2.0</span></td><td>1</td></tr>
+
+                <tr><td colspan="4" class="semester-head"><i class="bi bi-bookmark-fill"></i> YEAR 1 - SEMESTER 2</td></tr>
+                <tr><td><span class="code-badge">IT201</span></td><td>Programming Fundamentals</td><td><span class="credit-badge">3.0</span></td><td>2</td></tr>
+                <tr><td><span class="code-badge">IT202</span></td><td>Database Systems</td><td><span class="credit-badge">3.0</span></td><td>2</td></tr>
+                <tr><td><span class="code-badge">MA102</span></td><td>Mathematics II</td><td><span class="credit-badge">3.0</span></td><td>2</td></tr>
+                <tr><td><span class="code-badge">ENG12</span></td><td>Academic English II</td><td><span class="credit-badge">2.0</span></td><td>2</td></tr>
+                <tr><td><span class="code-badge">IT203</span></td><td>System Analysis</td><td><span class="credit-badge">3.0</span></td><td>2</td></tr>
+                <tr><td><span class="code-badge">IT204</span></td><td>Data Communication</td><td><span class="credit-badge">3.0</span></td><td>2</td></tr>
+                <tr><td><span class="code-badge">IT205</span></td><td>Human Computer Interaction</td><td><span class="credit-badge">3.0</span></td><td>2</td></tr>
+                <tr><td><span class="code-badge">PE102</span></td><td>Physical Education 2</td><td><span class="credit-badge">2.0</span></td><td>2</td></tr>
+
+                <tr><td colspan="4" class="semester-head"><i class="bi bi-bookmark-fill"></i> YEAR 2 - SEMESTER 1</td></tr>
+                <tr><td><span class="code-badge">IT301</span></td><td>Web Development I</td><td><span class="credit-badge">3.0</span></td><td>3</td></tr>
+                <tr><td><span class="code-badge">IT302</span></td><td>Networking Fundamentals</td><td><span class="credit-badge">3.0</span></td><td>3</td></tr>
+                <tr><td><span class="code-badge">MA201</span></td><td>Statistics</td><td><span class="credit-badge">3.0</span></td><td>3</td></tr>
+                <tr><td><span class="code-badge">IT303</span></td><td>Object Oriented Programming</td><td><span class="credit-badge">3.0</span></td><td>3</td></tr>
+                <tr><td><span class="code-badge">IT304</span></td><td>Information Management</td><td><span class="credit-badge">3.0</span></td><td>3</td></tr>
+                <tr><td><span class="code-badge">IT305</span></td><td>Cloud Computing Basics</td><td><span class="credit-badge">3.0</span></td><td>3</td></tr>
+                <tr><td><span class="code-badge">HUM20</span></td><td>Communication Skills</td><td><span class="credit-badge">2.0</span></td><td>3</td></tr>
+                <tr><td><span class="code-badge">IT306</span></td><td>Software Engineering</td><td><span class="credit-badge">3.0</span></td><td>3</td></tr>
+
+                <tr><td colspan="4" class="semester-head"><i class="bi bi-bookmark-fill"></i> YEAR 2 - SEMESTER 2</td></tr>
+                <tr><td><span class="code-badge">IT401</span></td><td>Web Development II</td><td><span class="credit-badge">3.0</span></td><td>4</td></tr>
+                <tr><td><span class="code-badge">IT402</span></td><td>Operating Systems</td><td><span class="credit-badge">3.0</span></td><td>4</td></tr>
+                <tr><td><span class="code-badge">IT403</span></td><td>Database Design</td><td><span class="credit-badge">3.0</span></td><td>4</td></tr>
+                <tr><td><span class="code-badge">IT404</span></td><td>Mobile Development I</td><td><span class="credit-badge">3.0</span></td><td>4</td></tr>
+                <tr><td><span class="code-badge">IT405</span></td><td>Cyber Security Basics</td><td><span class="credit-badge">3.0</span></td><td>4</td></tr>
+                <tr><td><span class="code-badge">IT406</span></td><td>IT Infrastructure</td><td><span class="credit-badge">3.0</span></td><td>4</td></tr>
+                <tr><td><span class="code-badge">IT407</span></td><td>Quality Assurance</td><td><span class="credit-badge">3.0</span></td><td>4</td></tr>
+                <tr><td><span class="code-badge">HUM30</span></td><td>Professional Ethics</td><td><span class="credit-badge">2.0</span></td><td>4</td></tr>
+
+                <tr><td colspan="4" class="semester-head"><i class="bi bi-bookmark-fill"></i> YEAR 3 - SEMESTER 1</td></tr>
+                <tr><td><span class="code-badge">IT501</span></td><td>Data Science Basics</td><td><span class="credit-badge">3.0</span></td><td>5</td></tr>
+                <tr><td><span class="code-badge">IT502</span></td><td>AI & Machine Learning</td><td><span class="credit-badge">3.0</span></td><td>5</td></tr>
+                <tr><td><span class="code-badge">IT503</span></td><td>Project Management</td><td><span class="credit-badge">3.0</span></td><td>5</td></tr>
+                <tr><td><span class="code-badge">IT504</span></td><td>Network Security</td><td><span class="credit-badge">3.0</span></td><td>5</td></tr>
+                <tr><td><span class="code-badge">IT505</span></td><td>Mobile Development II</td><td><span class="credit-badge">3.0</span></td><td>5</td></tr>
+                <tr><td><span class="code-badge">IT506</span></td><td>Capstone Project I</td><td><span class="credit-badge">3.0</span></td><td>5</td></tr>
+                <tr><td><span class="code-badge">IT507</span></td><td>Big Data Analytics</td><td><span class="credit-badge">3.0</span></td><td>5</td></tr>
+                <tr><td><span class="code-badge">BUS10</span></td><td>Entrepreneurship</td><td><span class="credit-badge">3.0</span></td><td>5</td></tr>
+
+                <tr><td colspan="4" class="semester-head"><i class="bi bi-bookmark-fill"></i> YEAR 3 - SEMESTER 2</td></tr>
+                <tr><td><span class="code-badge">IT601</span></td><td>Capstone Project II</td><td><span class="credit-badge">4.0</span></td><td>6</td></tr>
+                <tr><td><span class="code-badge">IT602</span></td><td>Emerging Technologies</td><td><span class="credit-badge">3.0</span></td><td>6</td></tr>
+                <tr><td><span class="code-badge">IT699</span></td><td>Practical Training (Internship)</td><td><span class="credit-badge">6.0</span></td><td>6</td></tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+</body>
+</html>

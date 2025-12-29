@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Practical Training | MIT Student Portal</title>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+<link rel="stylesheet" href="practicaltraining.css">
+
+<style>
+:root {
+    --bg-color:#f4f1ee;
+    --card-bg:#ffffff;
+    --accent:#eb7c6e;
+    --accent-dark:#d95c3e;
+    --text-main:#2d2d2d;
+    --text-sub:#757575;
+    --sidebar-width: 260px;
+}
+
+body {
+    margin:0;
+    font-family:'Segoe UI', Roboto, sans-serif;
+    background: var(--bg-color);
+    display:flex;
+    color: var(--text-main);
+}
+
+/* ================= SIDEBAR (Minimal: Academic & Services Only) ================= */
+.sidebar { width: var(--sidebar-width); margin: 20px; }
+.sidebar-card {
+    position: sticky; top: 20px; height: calc(100vh - 40px);
+    background: var(--card-bg); border-radius: 24px; padding: 30px 20px;
+    display: flex; flex-direction: column; box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+}
+
+.profile-section { text-align: center; padding-bottom: 20px; border-bottom: 1px solid #f0f0f0; }
+.profile-img {
+    width: 85px; height: 85px; border-radius: 50%; overflow: hidden;
+    margin: 0 auto 15px; border: 2px solid var(--accent); padding: 3px; background: white;
+}
+.profile-img img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
+.student-name { margin: 0; font-size: 1.1rem; font-weight: 700; }
+.student-role { font-size: 0.8rem; color: var(--text-sub); }
+
+.nav-label { font-size: 0.7rem; font-weight: 800; color: #bbb; text-transform: uppercase; margin: 25px 0 10px 10px; letter-spacing: 1px;}
+.menu-card { text-decoration: none; padding: 12px 18px; border-radius: 12px; display: flex; align-items: center; gap: 12px; font-weight: 600; font-size: 0.9rem; color: var(--text-sub); transition: 0.2s; }
+.menu-card:hover { background: #fff5f4; color: var(--accent); }
+.menu-card.active { background: var(--accent); color: white; box-shadow: 0 4px 12px rgba(235, 124, 110, 0.3); }
+
+.logout-btn { margin-top: auto; padding: 12px; border-radius: 12px; background: #f9f9f9; font-weight: 700; text-decoration: none; color: #cc4444; display: flex; justify-content: center; gap: 8px; }
+
+/* ================= MAIN CONTENT ================= */
+.main-content { flex-grow: 1; padding: 40px 60px; display: flex; flex-direction: column; }
+
+.header { display: flex; justify-content: space-between; align-items: flex-end; width: 100%; margin-bottom: 30px; }
+.header h1 { margin: 0; font-size: 1.8rem; font-weight: 800; }
+.mit-logo { width: 160px; }
+
+/* STATUS TRACKER */
+.status-container {
+    background: white; border-radius: 24px; padding: 30px; margin-bottom: 30px;
+    display: flex; justify-content: space-around; align-items: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+}
+.status-step { text-align: center; position: relative; flex: 1; }
+.status-step i { font-size: 1.5rem; color: #ddd; margin-bottom: 10px; display: block; }
+.status-step.active i { color: var(--accent); }
+.status-step b { display: block; font-size: 0.85rem; color: #bbb; }
+.status-step.active b { color: var(--text-main); }
+
+/* TRAINING CARDS */
+.section-title { font-size: 1.2rem; font-weight: 800; margin-bottom: 20px; display: flex; align-items: center; gap: 10px; }
+.training-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 25px; }
+.training-card {
+    background: white; border-radius: 24px; padding: 25px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05); display: flex; gap: 20px;
+    transition: 0.3s; border: 1px solid transparent;
+}
+.training-card:hover { transform: translateY(-5px); border-color: var(--accent); }
+
+.company-logo { width: 60px; height: 60px; background: #f0f0f0; border-radius: 15px; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; color: #999; }
+.training-info h3 { margin: 0 0 5px 0; font-size: 1.1rem; }
+.company-name { color: var(--accent); font-weight: 700; font-size: 0.85rem; display: block; margin-bottom: 10px; }
+
+.action-btn {
+    background: var(--accent); color: white; border: none; width: 100%;
+    padding: 14px; border-radius: 12px; font-weight: 700; cursor: pointer;
+}
+
+/* MODAL */
+.modal-overlay {
+    display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5);
+    backdrop-filter: blur(4px); z-index: 1000; align-items: center; justify-content: center;
+}
+.modal-box {
+    background: white; width: 90%; max-width: 450px; border-radius: 24px;
+    padding: 35px; box-shadow: 0 20px 60px rgba(0,0,0,0.2); text-align: center;
+}
+.upload-area {
+    border: 2px dashed #ddd; border-radius: 15px; padding: 30px;
+    margin: 20px 0; cursor: pointer; transition: 0.2s;
+}
+.upload-area:hover { border-color: var(--accent); background: #fff5f4; }
+.progress-container { width: 100%; background: #eee; height: 8px; border-radius: 10px; margin-top: 15px; display: none; }
+.progress-bar { width: 0%; height: 100%; background: var(--accent); border-radius: 10px; transition: 0.3s; }
+
+@media(max-width:900px){
+    .main-content { padding: 20px; }
+    .sidebar { display: none; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="sidebar">
+    <div class="sidebar-card">
+        <div class="profile-section">
+            <div class="profile-img">
+                <img src="images/image3.jpg" alt="Profile">
+            </div>
+            <p class="student-name">Go Youn-Jung</p>
+            <p class="student-role">IT260 Student</p>
+        </div>
+
+        <div class="nav-label">Academic</div>
+        <a href="dashboard.html" class="menu-card"><i class="bi bi-grid-fill"></i>Dashboard</a>
+        <a href="courseoutline.html" class="menu-card"><i class="bi bi-bar-chart"></i>Course Outline</a>
+        
+        <div class="nav-label">Services</div>
+        <a href="https://engage.mit.edu/login_only" class="menu-card"><i class="bi bi-envelope"></i>Email Student</a>
+        <a href="studentcard.html" class="menu-card"><i class="bi bi-person-badge"></i>Student Card</a>
+        <a href="applyleave.html" class="menu-card"><i class="bi bi-calendar-event"></i>Apply Leave</a>
+
+        <a href="logout.html" class="logout-btn"><i class="bi bi-box-arrow-left"></i> Log out</a>
+    </div>
+</div>
+
+<div class="main-content">
+    <div class="header">
+        <div>
+            <h1>Practical Training</h1>
+            <p style="color: #999; margin: 5px 0 0 0; font-size: 0.9rem;">Industrial attachment and internship placement portal.</p>
+        </div>
+        <img src="images/image2.png" class="mit-logo" alt="MIT Logo">
+    </div>
+
+    <div class="section-title"><i class="bi bi-info-circle"></i> Application Status</div>
+    <div class="status-container">
+        <div class="status-step active"><i class="bi bi-check-circle-fill"></i><b>Eligibility</b></div>
+        <div class="status-step active" id="resumeStep"><i class="bi bi-file-earmark-text-fill"></i><b>Resume/LOA</b></div>
+        <div class="status-step" id="pendingStep"><i class="bi bi-hourglass-split"></i><b>Pending</b></div>
+        <div class="status-step"><i class="bi bi-briefcase"></i><b>Commence</b></div>
+    </div>
+
+    <div class="section-title"><i class="bi bi-briefcase"></i> Available Placements</div>
+    <div class="training-grid">
+        <div class="training-card">
+            <div class="company-logo"><i class="bi bi-google"></i></div>
+            <div class="training-info">
+                <span class="company-name">Google Malaysia</span>
+                <h3>UX/UI Design Intern</h3>
+                <button class="action-btn" style="width: auto; padding: 8px 20px;" onclick="alert('Sent to Coordinator')">Apply</button>
+            </div>
+        </div>
+    </div>
+
+    <div style="margin-top: 40px; background: white; padding: 30px; border-radius: 24px; box-shadow: 0 10px 30px rgba(0,0,0,0.05);">
+        <h3 style="margin-top:0">Self-Placement Notice</h3>
+        <p style="color: var(--text-sub); font-size: 0.9rem;">If you secured an internship externally, please upload your Letter of Acceptance (LOA).</p>
+        <button class="action-btn" onclick="openUpload()" style="max-width: 200px;">Upload Documents</button>
+    </div>
+</div>
+
+<div class="modal-overlay" id="uploadModal">
+    <div class="modal-box">
+        <h3 style="margin-top:0">Upload Documents</h3>
+        <div class="upload-area" onclick="document.getElementById('fileInput').click()">
+            <i class="bi bi-cloud-arrow-up" style="font-size: 2rem; color: var(--accent);"></i>
+            <p id="fileName" style="margin-top:10px; font-weight:600;">Click to select PDF</p>
+            <input type="file" id="fileInput" hidden accept=".pdf" onchange="handleFileSelect(this)">
+        </div>
+        <div class="progress-container" id="progCont">
+            <div class="progress-bar" id="progBar"></div>
+        </div>
+        <button class="action-btn" id="submitBtn" onclick="startUpload()" disabled>Submit for Approval</button>
+        <button onclick="closeUpload()" style="background:none; border:none; color:#999; margin-top:15px; cursor:pointer;">Cancel</button>
+    </div>
+</div>
+
+<script>
+    function openUpload() { document.getElementById('uploadModal').style.display = 'flex'; }
+    function closeUpload() { document.getElementById('uploadModal').style.display = 'none'; }
+    function handleFileSelect(input) {
+        if (input.files.length > 0) {
+            document.getElementById('fileName').innerText = input.files[0].name;
+            document.getElementById('submitBtn').disabled = false;
+        }
+    }
+    function startUpload() {
+        const progCont = document.getElementById('progCont');
+        const progBar = document.getElementById('progBar');
+        document.getElementById('submitBtn').disabled = true;
+        progCont.style.display = 'block';
+        let width = 0;
+        const interval = setInterval(() => {
+            if (width >= 100) {
+                clearInterval(interval);
+                alert("Upload Successful!");
+                document.getElementById('pendingStep').classList.add('active');
+                closeUpload();
+            } else {
+                width += 10;
+                progBar.style.width = width + '%';
+            }
+        }, 100);
+    }
+</script>
+
+</body>
+</html>

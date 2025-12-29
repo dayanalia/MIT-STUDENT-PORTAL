@@ -1,0 +1,116 @@
+<style>
+:root {
+    --bg-color:#f4f1ee;
+    --card-bg:#ffffff;
+    --accent:#eb7c6e;
+    --accent-light:#fff5f4;
+    --text-main:#2d2d2d;
+    --text-sub:#757575;
+    --sidebar-width: 280px;
+    --border-color: #f0ece8;
+}
+
+body {
+    margin:0;
+    font-family:'Segoe UI', Roboto, sans-serif;
+    background: var(--bg-color);
+    display:flex;
+    color: var(--text-main);
+    min-height: 100vh;
+}
+
+/* ================= SIDEBAR ================= */
+.sidebar { width: var(--sidebar-width); flex-shrink: 0; padding: 20px; }
+.sidebar-card {
+    position: sticky; top: 20px; height: calc(100vh - 40px);
+    background: var(--card-bg); border-radius: 24px; padding: 30px 20px;
+    display: flex; flex-direction: column; box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    box-sizing: border-box;
+}
+.profile-section { text-align: center; margin-bottom: 10px; }
+.profile-img {
+    width: 85px; height: 85px; border-radius: 50%; 
+    margin: 0 auto 15px; border: 2px solid var(--accent); padding: 3px; background: #fff;
+}
+.profile-img img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
+.nav-label { font-size: 0.7rem; font-weight: 800; color: #bbb; text-transform: uppercase; margin: 25px 0 10px 10px; letter-spacing: 1px;}
+.menu-card { 
+    text-decoration: none; padding: 12px 18px; border-radius: 12px; 
+    display: flex; align-items: center; gap: 12px; font-weight: 600; 
+    font-size: 0.9rem; color: var(--text-sub); transition: 0.2s; margin-bottom: 2px;
+}
+.menu-card:hover { color: var(--accent); background: var(--accent-light); }
+.menu-card.active { background: var(--accent); color: white; }
+.logout-btn { margin-top: auto; padding: 12px; border-radius: 12px; background: #f9f9f9; font-weight: 700; text-decoration: none; color: #cc4444; display: flex; justify-content: center; gap: 8px; }
+
+/* ================= MAIN CONTENT ================= */
+.main-content { flex: 1; padding: 40px; max-width: 1100px; margin: 0 auto; }
+
+.header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; }
+.header h1 { margin: 0; font-size: 1.8rem; font-weight: 800; }
+.mit-logo { width: 140px; }
+
+/* ================= FORM LAYOUT ================= */
+.form-grid-wrapper {
+    display: grid;
+    grid-template-columns: 1.8fr 1fr;
+    gap: 30px;
+}
+
+.leave-container {
+    background: white; border-radius: 24px; padding: 40px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.03); border: 1px solid var(--border-color);
+}
+
+.leave-container h2 { margin: 0 0 25px 0; font-size: 1.25rem; font-weight: 800; }
+
+.leave-form { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.full-width { grid-column: span 2; }
+
+.form-group { display: flex; flex-direction: column; gap: 8px; }
+.form-group label { font-size: 0.75rem; font-weight: 800; color: var(--text-sub); text-transform: uppercase; }
+
+.form-group input, .form-group select, .form-group textarea {
+    padding: 12px 16px; border: 1px solid #e2e8f0; border-radius: 12px;
+    font-size: 0.95rem; background: #f8fafc; transition: 0.3s;
+}
+
+.form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+    outline: none; border-color: var(--accent); background: #fff;
+    box-shadow: 0 0 0 4px rgba(235, 124, 110, 0.1);
+}
+
+/* File Upload Styling */
+.file-input-wrapper {
+    border: 2px dashed #e2e8f0; padding: 20px; border-radius: 12px;
+    text-align: center; background: #f8fafc; cursor: pointer; transition: 0.3s;
+}
+.file-input-wrapper:hover { border-color: var(--accent); background: var(--accent-light); }
+
+.btn-submit {
+    padding: 16px; background: var(--accent); color: white; border: none;
+    border-radius: 12px; font-size: 1rem; font-weight: 700; cursor: pointer;
+    transition: 0.3s; display: flex; align-items: center; justify-content: center; gap: 10px;
+}
+.btn-submit:hover { background: #d95c3e; transform: translateY(-2px); box-shadow: 0 8px 20px rgba(235, 124, 110, 0.2); }
+
+/* Sidebar Policy Info */
+.policy-card {
+    background: #2d2d2d; color: white; border-radius: 24px; padding: 30px; height: fit-content;
+}
+.policy-card h3 { font-size: 1rem; margin: 0 0 15px 0; color: var(--accent); }
+.policy-list { padding: 0; list-style: none; margin: 0; }
+.policy-list li { font-size: 0.85rem; margin-bottom: 12px; display: flex; gap: 10px; opacity: 0.9; }
+.policy-list i { color: var(--accent); }
+
+/* Success Overlay */
+.success-message {
+    display: none; text-align: center; padding: 40px;
+}
+.success-message i { font-size: 4rem; color: #22c55e; margin-bottom: 20px; display: block; }
+
+@media(max-width: 950px) {
+    .form-grid-wrapper { grid-template-columns: 1fr; }
+    .sidebar { display: none; }
+}
+</style>

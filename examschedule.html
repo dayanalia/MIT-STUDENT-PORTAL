@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Exam Schedule | MIT Student Portal</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+<link rel="stylesheet" href="examschedule.css">
+
+<style>
+:root {
+    --bg-color:#f4f1ee;
+    --card-bg:#ffffff;
+    --accent:#eb7c6e;
+    --accent-light:#fff5f4;
+    --text-main:#2d2d2d;
+    --text-sub:#757575;
+    --sidebar-width: 280px;
+    --border-color: #f0ece8;
+    --upcoming-bg: #fffbeb;
+    --upcoming-text: #92400e;
+    --completed-bg: #f0fdf4;
+    --completed-text: #166534;
+}
+
+body {
+    margin:0;
+    font-family:'Segoe UI', Roboto, sans-serif;
+    background: var(--bg-color);
+    display:flex;
+    color: var(--text-main);
+    min-height: 100vh;
+}
+
+/* ================= SIDEBAR ================= */
+.sidebar { width: var(--sidebar-width); flex-shrink: 0; padding: 20px; }
+.sidebar-card {
+    position: sticky; top: 20px; height: calc(100vh - 40px);
+    background: var(--card-bg); border-radius: 24px; padding: 30px 20px;
+    display: flex; flex-direction: column; box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    box-sizing: border-box;
+}
+.profile-section { text-align: center; margin-bottom: 10px; }
+.profile-img {
+    width: 85px; height: 85px; border-radius: 50%; 
+    margin: 0 auto 15px; border: 2px solid var(--accent); padding: 3px; background: #fff;
+}
+.profile-img img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
+.nav-label { font-size: 0.7rem; font-weight: 800; color: #bbb; text-transform: uppercase; margin: 25px 0 10px 10px; letter-spacing: 1px;}
+.menu-card { 
+    text-decoration: none; padding: 12px 18px; border-radius: 12px; 
+    display: flex; align-items: center; gap: 12px; font-weight: 600; 
+    font-size: 0.9rem; color: var(--text-sub); transition: 0.2s; margin-bottom: 2px;
+}
+.menu-card:hover { color: var(--accent); background: var(--accent-light); }
+.menu-card.active { background: var(--accent); color: white; }
+.logout-btn { margin-top: auto; padding: 12px; border-radius: 12px; background: #f9f9f9; font-weight: 700; text-decoration: none; color: #cc4444; display: flex; justify-content: center; gap: 8px; }
+
+/* ================= MAIN CONTENT ================= */
+.main-content { flex: 1; padding: 40px; max-width: 1200px; margin: 0 auto; }
+
+.back-nav { margin-bottom: 15px; }
+.back-link {
+    text-decoration: none; color: var(--text-sub); font-size: 0.85rem; font-weight: 700;
+    display: inline-flex; align-items: center; gap: 8px; transition: 0.3s;
+}
+.back-link:hover { color: var(--accent); transform: translateX(-5px); }
+
+.header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; }
+.header h1 { margin: 0; font-size: 1.8rem; font-weight: 800; }
+.mit-logo { width: 140px; }
+
+/* Countdown Card */
+.countdown-banner {
+    background: linear-gradient(135deg, #2d2d2d, #4a4a4a);
+    color: white; border-radius: 20px; padding: 25px;
+    margin-bottom: 30px; display: flex; align-items: center; justify-content: space-between;
+}
+.countdown-info h2 { margin: 0; font-size: 1.2rem; font-weight: 700; }
+.countdown-info p { margin: 5px 0 0 0; opacity: 0.8; font-size: 0.9rem; }
+.timer-box { font-size: 1.8rem; font-weight: 800; color: var(--accent); letter-spacing: 1px; }
+
+/* Exam Table */
+.exam-container {
+    background: white; border-radius: 24px; padding: 30px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.03); border: 1px solid var(--border-color);
+}
+.table-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px; }
+.export-btn { 
+    cursor: pointer; padding: 10px 18px; border-radius: 12px; background: var(--accent); 
+    color: white; text-decoration: none; font-size: 0.85rem; font-weight: 700;
+    display: flex; align-items: center; gap: 8px; transition: 0.3s; border: none;
+}
+.export-btn:hover { transform: translateY(-2px); box-shadow: 0 5px 15px rgba(235, 124, 110, 0.3); }
+
+.exam-table { width: 100%; border-collapse: collapse; }
+.exam-table th {
+    text-align: left; padding: 15px; font-size: 0.7rem; 
+    text-transform: uppercase; color: #bbb; border-bottom: 1px solid var(--border-color);
+}
+.exam-table td { padding: 20px 15px; border-bottom: 1px solid var(--border-color); vertical-align: middle; }
+.exam-table tr:hover { background-color: #fafafa; }
+
+.course-code { font-weight: 800; font-size: 1rem; margin-bottom: 2px; }
+.course-name { color: var(--text-sub); font-size: 0.8rem; }
+.date-highlight { font-weight: 700; display: block; }
+.time-sub { font-size: 0.8rem; color: var(--text-sub); }
+
+.venue-tag {
+    background: #f1f5f9; color: #475569; padding: 6px 12px;
+    border-radius: 8px; font-size: 0.8rem; font-weight: 700;
+}
+
+.status-pill {
+    padding: 6px 14px; border-radius: 20px; font-weight: 700; font-size: 0.75rem;
+    display: inline-flex; align-items: center; gap: 6px;
+}
+.status-pill.upcoming { background: var(--upcoming-bg); color: var(--upcoming-text); }
+.status-pill.completed { background: var(--completed-bg); color: var(--completed-text); }
+
+@media print {
+    .sidebar, .back-nav, .export-btn, .countdown-banner { display: none !important; }
+    .main-content { padding: 0; }
+    .exam-container { box-shadow: none; border: 1px solid #ddd; }
+}
+
+@media(max-width: 900px) {
+    .sidebar { display: none; }
+    .countdown-banner { flex-direction: column; text-align: center; gap: 15px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="sidebar">
+    <div class="sidebar-card">
+        <div class="profile-section">
+            <div class="profile-img"><img src="images/image3.jpg" alt="Profile"></div>
+            <p style="margin:0; font-weight:700;">Go Youn-Jung</p>
+            <p style="margin:0; font-size:0.8rem; color:var(--text-sub);">IT260 Student</p>
+        </div>
+
+        <div class="nav-label">Academic</div>
+        <a href="dashboard.html" class="menu-card"><i class="bi bi-grid-fill"></i>Dashboard</a>
+        <a href="courseoutline.html" class="menu-card"><i class="bi bi-bar-chart"></i>Course Outline</a>
+        
+        <div class="nav-label">Services</div>
+        <a href="https://engage.mit.edu/login_only" class="menu-card"><i class="bi bi-envelope"></i>Email Student</a>
+        <a href="studentcard.html" class="menu-card"><i class="bi bi-person-badge"></i>Student Card</a>
+        <a href="applyleave.html" class="menu-card"><i class="bi bi-calendar-event"></i>Apply Leave</a>
+
+        <a href="logout.html" class="logout-btn"><i class="bi bi-box-arrow-left"></i> Log out</a>
+    </div>
+</div>
+
+<div class="main-content">
+    <div class="back-nav">
+        <a href="eacademic.html" class="back-link"><i class="bi bi-arrow-left"></i> Back to E-Academic Hub</a>
+    </div>
+
+    <div class="header">
+        <h1>Examination Schedule</h1>
+        <img src="images/image2.png" class="mit-logo" alt="MIT Logo">
+    </div>
+
+    <div class="countdown-banner">
+        <div class="countdown-info">
+            <h2>Next Examination: IT201</h2>
+            <p>Programming Fundamentals • Computer Lab 1</p>
+        </div>
+        <div class="timer-box" id="examTimer">
+            02d : 14h : 35m
+        </div>
+    </div>
+
+    <div class="exam-container">
+        <div class="table-header">
+            <h3 style="margin:0; font-size:1.1rem; font-weight:800;">Official Timetable</h3>
+            <button onclick="window.print()" class="export-btn">
+                <i class="bi bi-file-earmark-pdf"></i> Export Timetable
+            </button>
+        </div>
+
+        <table class="exam-table">
+            <thead>
+                <tr>
+                    <th>Semester</th>
+                    <th>Course Subject</th>
+                    <th>Date & Time</th>
+                    <th>Venue</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>1</td>
+                    <td>
+                        <div class="course-code">IT101</div>
+                        <div class="course-name">Intro to Information Tech</div>
+                    </td>
+                    <td>
+                        <span class="date-highlight">10 June 2025</span>
+                        <span class="time-sub">09:00 AM – 11:00 AM</span>
+                    </td>
+                    <td><span class="venue-tag">Exam Hall A</span></td>
+                    <td><span class="status-pill completed"><i class="bi bi-check2-circle"></i> Completed</span></td>
+                </tr>
+
+                <tr>
+                    <td>1</td>
+                    <td>
+                        <div class="course-code">MA101</div>
+                        <div class="course-name">Mathematics I</div>
+                    </td>
+                    <td>
+                        <span class="date-highlight">12 June 2025</span>
+                        <span class="time-sub">02:00 PM – 04:00 PM</span>
+                    </td>
+                    <td><span class="venue-tag">Exam Hall B</span></td>
+                    <td><span class="status-pill completed"><i class="bi bi-check2-circle"></i> Completed</span></td>
+                </tr>
+
+                <tr>
+                    <td>2</td>
+                    <td>
+                        <div class="course-code">IT201</div>
+                        <div class="course-name">Programming Fundamentals</div>
+                    </td>
+                    <td>
+                        <span class="date-highlight">18 June 2025</span>
+                        <span class="time-sub">09:00 AM – 12:00 PM</span>
+                    </td>
+                    <td><span class="venue-tag">Computer Lab 1</span></td>
+                    <td><span class="status-pill upcoming"><i class="bi bi-hourglass-split"></i> Upcoming</span></td>
+                </tr>
+
+                <tr>
+                    <td>2</td>
+                    <td>
+                        <div class="course-code">IT202</div>
+                        <div class="course-name">Database Systems</div>
+                    </td>
+                    <td>
+                        <span class="date-highlight">20 June 2025</span>
+                        <span class="time-sub">02:00 PM – 05:00 PM</span>
+                    </td>
+                    <td><span class="venue-tag">Exam Hall C</span></td>
+                    <td><span class="status-pill upcoming"><i class="bi bi-hourglass-split"></i> Upcoming</span></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+</body>
+</html>

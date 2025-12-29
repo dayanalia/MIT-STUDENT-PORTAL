@@ -1,0 +1,151 @@
+<style>
+        :root {
+            --bg-color:#f4f1ee;
+            --card-bg:#ffffff;
+            --accent:#eb7c6e;
+            --accent-dark:#d95c3e;
+            --text-main:#2d2d2d;
+            --text-sub:#757575;
+            --sidebar-width: 260px;
+        }
+
+        body {
+            margin:0;
+            font-family:'Segoe UI', Roboto, sans-serif;
+            background: var(--bg-color);
+            display:flex;
+            color: var(--text-main);
+        }
+
+        /* ================= SIDEBAR ================= */
+        .sidebar { width: var(--sidebar-width); margin: 20px; }
+        .sidebar-card {
+            position: sticky; top: 20px; height: calc(100vh - 40px);
+            background: var(--card-bg); border-radius: 24px; padding: 30px 20px;
+            display: flex; flex-direction: column; box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+
+        .profile-section { text-align: center; padding-bottom: 20px; border-bottom: 1px solid #f0f0f0; }
+        .profile-img {
+            width: 85px; height: 85px; border-radius: 50%; overflow: hidden;
+            margin: 0 auto 15px; border: 2px solid var(--accent); padding: 3px; background: white;
+        }
+        .profile-img img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
+        .student-name { margin: 0; font-size: 1.1rem; font-weight: 700; }
+        .student-role { font-size: 0.8rem; color: var(--text-sub); }
+
+        .nav-label { font-size: 0.7rem; font-weight: 800; color: #bbb; text-transform: uppercase; margin: 25px 0 10px 10px; letter-spacing: 1px;}
+        .menu-card { text-decoration: none; padding: 12px 18px; border-radius: 12px; display: flex; align-items: center; gap: 12px; font-weight: 600; font-size: 0.9rem; color: var(--text-sub); transition: 0.2s; }
+        .menu-card:hover { background: #fff5f4; color: var(--accent); }
+        .menu-card.active { background: var(--accent); color: white; box-shadow: 0 4px 12px rgba(235, 124, 110, 0.3); }
+
+        .logout-btn { margin-top: auto; padding: 12px; border-radius: 12px; background: #f9f9f9; font-weight: 700; text-decoration: none; color: #cc4444; display: flex; justify-content: center; gap: 8px; }
+
+        /* ================= MAIN CONTENT ================= */
+        .main-content { flex-grow: 1; padding: 40px 60px; display: flex; flex-direction: column; }
+
+        .header { display: flex; justify-content: space-between; align-items: flex-end; width: 100%; margin-bottom: 30px; }
+        .header h1 { margin: 0; font-size: 1.8rem; font-weight: 800; }
+        .mit-logo { width: 160px; }
+
+        /* UPDATED: Shorter Hero Banner (240px) */
+        .hero-banner {
+            width: 100%;
+            height: 240px; 
+            border-radius: 28px;
+            background: linear-gradient(rgba(0,0,0,0.2), rgba(0,0,0,0.6)), url('images/image6.webp');
+            background-size: cover;
+            background-position: center;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: flex-end;
+            padding: 35px;
+            box-sizing: border-box;
+            color: white;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.06);
+        }
+
+        .hero-text h2 { 
+            margin: 0; 
+            font-size: 2.2rem; 
+            font-weight: 800; 
+            text-shadow: 0 3px 8px rgba(0,0,0,0.4); 
+            line-height: 1.1;
+        }
+        .hero-text p { 
+            margin: 8px 0 0; 
+            font-size: 1rem; 
+            opacity: 0.9; 
+            max-width: 500px;
+        }
+
+        .course-container {
+            background: white;
+            border-radius: 24px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+
+        .course-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .course-table th {
+            text-align: left;
+            padding: 15px;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-sub);
+            border-bottom: 2px solid #f4f1ee;
+        }
+
+        .course-table td {
+            padding: 15px;
+            border-bottom: 1px solid #f4f1ee;
+            font-size: 0.95rem;
+            color: var(--text-main);
+            font-weight: 500;
+        }
+
+        .semester-head {
+            background-color: #fcfaf8;
+            color: var(--accent-dark);
+            font-weight: 800 !important;
+            font-size: 0.85rem !important;
+            letter-spacing: 0.5px;
+        }
+
+        .code-badge {
+            background: #f0f0f0;
+            padding: 4px 8px;
+            border-radius: 6px;
+            font-family: monospace;
+            font-weight: 700;
+            color: #555;
+        }
+
+        .credit-badge {
+            background: rgba(235, 124, 110, 0.1);
+            color: var(--accent-dark);
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 0.85rem;
+        }
+
+        .course-table tr:hover td {
+            background-color: #fffaf9;
+        }
+
+        @media(max-width:1100px){
+            .hero-banner { height: 200px; padding: 25px; }
+            .hero-text h2 { font-size: 1.8rem; }
+        }
+
+        @media(max-width:900px){
+            .main-content { padding: 20px; }
+            .sidebar { display: none; }
+        }
+    </style>

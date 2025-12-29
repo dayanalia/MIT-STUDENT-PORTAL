@@ -1,0 +1,135 @@
+<style>
+:root {
+    --bg-color:#f4f1ee;
+    --card-bg:#ffffff;
+    --accent:#eb7c6e;
+    --accent-dark:#d95c3e;
+    --text-main:#2d2d2d;
+    --text-sub:#757575;
+    --sidebar-width: 260px;
+}
+
+body {
+    margin:0;
+    font-family:'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg-color);
+    display:flex;
+    color: var(--text-main);
+    overflow-x: hidden;
+}
+
+/* ================= PRINT STYLES ================= */
+@media print {
+    .sidebar, .header, .action-buttons, .nav-label, .toast-notification { display: none !important; }
+    body { background: white; display: block; }
+    .main-content { padding: 0; margin: 0; align-items: center; justify-content: center; height: 100vh; display: flex; }
+    .flip-card { box-shadow: none !important; border: 1px solid #eee !important; width: 3.375in; height: 2.125in; }
+    .flip-card-inner { transform: none !important; }
+}
+
+/* ================= SIDEBAR ================= */
+.sidebar { width: var(--sidebar-width); margin: 20px; flex-shrink: 0; }
+.sidebar-card {
+    position: sticky; top: 20px; height: calc(100vh - 40px);
+    background: var(--card-bg); border-radius: 24px; padding: 30px 20px;
+    display: flex; flex-direction: column; box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+}
+
+.profile-section { text-align: center; padding-bottom: 20px; border-bottom: 1px solid #f0f0f0; }
+.profile-img {
+    width: 85px; height: 85px; border-radius: 50%; overflow: hidden;
+    margin: 0 auto 15px; border: 2px solid var(--accent); padding: 3px; background: white;
+}
+.profile-img img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
+.student-name { margin: 0; font-size: 1.1rem; font-weight: 700; }
+.student-role { font-size: 0.8rem; color: var(--text-sub); }
+
+.nav-label { font-size: 0.7rem; font-weight: 800; color: #bbb; text-transform: uppercase; margin: 25px 0 10px 10px; letter-spacing: 1px;}
+.menu-card { text-decoration: none; padding: 12px 18px; border-radius: 12px; display: flex; align-items: center; gap: 12px; font-weight: 600; font-size: 0.9rem; color: var(--text-sub); transition: 0.2s; }
+.menu-card:hover { background: #fff5f4; color: var(--accent); }
+.menu-card.active { background: var(--accent); color: white; box-shadow: 0 4px 12px rgba(235, 124, 110, 0.3); }
+
+.logout-btn { margin-top: auto; padding: 12px; border-radius: 12px; background: #f9f9f9; font-weight: 700; text-decoration: none; color: #cc4444; display: flex; justify-content: center; gap: 8px; }
+
+/* ================= MAIN CONTENT ================= */
+.main-content { flex-grow: 1; padding: 40px 60px; display: flex; flex-direction: column; align-items: center; }
+.header { display: flex; justify-content: space-between; align-items: flex-end; width: 100%; max-width: 800px; margin-bottom: 50px; }
+.mit-logo { width: 140px; }
+
+/* ================= CARD DESIGN ================= */
+.flip-card { width: 540px; height: 320px; perspective: 1500px; }
+.flip-card-inner { position: relative; width: 100%; height: 100%; transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1); transform-style: preserve-3d; cursor: pointer; }
+.flip-card:hover .flip-card-inner { transform: rotateY(180deg); }
+
+.flip-card-front, .flip-card-back { 
+    position: absolute; width: 100%; height: 100%; border-radius: 18px; backface-visibility: hidden; 
+    background: white; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.15); border: 1px solid rgba(0,0,0,0.08); 
+    overflow: hidden; 
+}
+
+/* Professional Orange Side Strip */
+.card-accent-stripe { 
+    position: absolute; right: 0; top: 0; height: 100%; width: 50px; 
+    background: linear-gradient(180deg, var(--accent) 0%, var(--accent-dark) 100%); 
+    z-index: 10; display: flex; align-items: center; justify-content: center;
+}
+.vertical-text { transform: rotate(90deg); color: white; font-weight: 800; font-size: 0.65rem; letter-spacing: 2px; white-space: nowrap; }
+
+/* Content Layout - Padding-right: 80px ensures NO OVERLAP with orange stripe */
+.card-content { display: flex; padding: 35px 80px 35px 35px; gap: 30px; position: relative; z-index: 2; height: 100%; box-sizing: border-box; }
+
+.photo-container { position: relative; flex-shrink: 0; }
+.card-photo { 
+    width: 130px; height: 165px; border-radius: 12px; object-fit: cover; 
+    border: 3px solid white; box-shadow: 0 8px 20px rgba(0,0,0,0.1); 
+}
+.status-badge {
+    position: absolute; bottom: -10px; left: 50%; transform: translateX(-50%);
+    background: #2ecc71; color: white; font-size: 0.55rem; font-weight: 800;
+    padding: 4px 12px; border-radius: 20px; text-transform: uppercase;
+}
+
+.card-details { flex-grow: 1; display: flex; flex-direction: column; justify-content: space-between; }
+.card-details h2 { margin: 0; font-size: 1.6rem; color: #1a1a1a; letter-spacing: -0.5px; }
+
+.major-box { 
+    display: inline-block; background: #fff5f4; color: var(--accent); 
+    font-weight: 700; font-size: 0.65rem; padding: 4px 10px; border-radius: 6px; 
+    margin: 5px 0 15px 0; text-transform: uppercase; width: fit-content;
+}
+
+.info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.field-label { font-size: 0.55rem; font-weight: 800; color: #bbb; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 2px; }
+.field-value { font-size: 0.85rem; font-weight: 700; color: #444; }
+
+.card-footer { margin-top: auto; display: flex; flex-direction: column; align-items: flex-start; }
+.barcode-area { width: 140px; }
+.barcode-sim { height: 25px; width: 100%; background: repeating-linear-gradient(90deg, #333, #333 1px, transparent 1px, transparent 3px); opacity: 0.4; }
+
+/* Back of Card */
+.flip-card-back { transform: rotateY(180deg); background: #fafafa; }
+.back-header { background: #333; color: white; padding: 15px; text-align: center; }
+.back-header p { margin: 0; font-size: 0.6rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; }
+.back-body { padding: 30px; text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 180px; }
+.back-logo { width: 100px; margin-bottom: 15px; filter: grayscale(1); opacity: 0.3; }
+.disclaimer { font-size: 0.65rem; color: #888; line-height: 1.6; max-width: 300px; }
+.magnetic-strip { width: 100%; height: 40px; background: #222; margin-top: 15px; }
+
+/* ================= ACTION BUTTONS & TOAST ================= */
+.action-buttons { margin-top: 40px; display: flex; gap: 15px; }
+.btn { padding: 14px 28px; border-radius: 14px; font-weight: 700; cursor: pointer; display: flex; align-items: center; gap: 10px; transition: 0.3s; border: none; font-size: 0.9rem; }
+.btn-print { background: white; color: var(--text-main); border: 1px solid #ddd; }
+.btn-pdf { background: var(--text-main); color: white; }
+.btn:hover { transform: translateY(-3px); box-shadow: 0 10px 20px rgba(0,0,0,0.1); }
+
+.toast-notification {
+    position: fixed; top: -100px; left: 50%; transform: translateX(-50%);
+    background: #2d2d2d; color: white; padding: 16px 30px; border-radius: 50px;
+    display: flex; align-items: center; gap: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    z-index: 9999; transition: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    font-weight: 600;
+}
+.toast-notification.show { top: 30px; }
+.toast-icon { background: #2ecc71; color: white; width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.8rem; }
+
+</style>

@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grades & Results | MIT Student Portal</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<link rel="stylesheet" href="grades.css">
+
+<style>
+:root {
+    --bg-color:#f4f1ee;
+    --card-bg:#ffffff;
+    --accent:#eb7c6e;
+    --accent-light: #fff5f4;
+    --text-main:#2d2d2d;
+    --text-sub:#757575;
+    --sidebar-width: 280px;
+    --border-color: #f0ece8;
+    --success: #059669;
+}
+
+body {
+    margin:0;
+    font-family:'Segoe UI', Roboto, sans-serif;
+    background: var(--bg-color);
+    display: flex;
+    color: var(--text-main);
+    min-height: 100vh;
+}
+
+/* ================= SIDEBAR ================= */
+.sidebar { width: var(--sidebar-width); flex-shrink: 0; padding: 20px; }
+.sidebar-card {
+    position: sticky; top: 20px; height: calc(100vh - 40px);
+    background: var(--card-bg); border-radius: 24px; padding: 30px 20px;
+    display: flex; flex-direction: column; box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    box-sizing: border-box;
+}
+.profile-section { text-align: center; margin-bottom: 10px; }
+.profile-img {
+    width: 85px; height: 85px; border-radius: 50%; 
+    margin: 0 auto 15px; border: 2px solid var(--accent); padding: 3px; background: #fff;
+}
+.profile-img img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
+
+.nav-label { font-size: 0.7rem; font-weight: 800; color: #bbb; text-transform: uppercase; margin: 25px 0 10px 10px; letter-spacing: 1px;}
+.menu-card { 
+    text-decoration: none; padding: 12px 18px; border-radius: 12px; 
+    display: flex; align-items: center; gap: 12px; font-weight: 600; 
+    font-size: 0.9rem; color: var(--text-sub); transition: 0.2s; margin-bottom: 2px;
+}
+.menu-card:hover { color: var(--accent); background: var(--accent-light); }
+.menu-card.active { background: var(--accent); color: white; }
+
+.logout-container { margin-top: auto; padding-top: 20px; }
+.logout-btn { 
+    padding: 12px; border-radius: 12px; background: #f9f9f9; font-weight: 700; 
+    text-decoration: none; color: #cc4444; display: flex; justify-content: center; gap: 8px; 
+}
+
+/* ================= MAIN CONTENT ================= */
+.main-content { flex: 1; padding: 40px; max-width: 1200px; margin: 0 auto; }
+
+.back-nav { margin-bottom: 15px; }
+.back-link {
+    text-decoration: none; color: var(--text-sub); font-size: 0.85rem; font-weight: 700;
+    display: inline-flex; align-items: center; gap: 8px; transition: 0.3s;
+}
+.back-link:hover { color: var(--accent); transform: translateX(-5px); }
+
+.header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; }
+.header h1 { margin: 0; font-size: 1.8rem; font-weight: 800; }
+.mit-logo { width: 140px; }
+
+/* Stats Strip */
+.stats-strip { display: flex; gap: 20px; margin-bottom: 30px; }
+.stat-box { 
+    background: white; padding: 20px; border-radius: 20px; flex: 1; 
+    box-shadow: 0 4px 15px rgba(0,0,0,0.02); border: 1px solid var(--border-color);
+}
+.stat-label { font-size: 0.7rem; font-weight: 800; color: #bbb; text-transform: uppercase; display: block; margin-bottom: 5px; }
+.stat-value { font-size: 1.2rem; font-weight: 800; color: var(--accent); }
+
+/* Results Container */
+.results-container {
+    background: white; border-radius: 24px; padding: 30px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.03); margin-bottom: 30px;
+    border: 1px solid var(--border-color);
+}
+.table-header-actions { display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px; }
+.table-title { font-size: 1.1rem; font-weight: 800; margin: 0; }
+
+.print-btn { 
+    cursor: pointer; padding: 10px 20px; border-radius: 12px; background: var(--text-main); 
+    color: white; text-decoration: none; font-size: 0.85rem; font-weight: 700;
+    display: flex; align-items: center; gap: 8px; transition: 0.3s; border: none;
+}
+.print-btn:hover { background: #000; transform: translateY(-2px); }
+
+.grades-table { width: 100%; border-collapse: collapse; }
+.grades-table th {
+    text-align: left; padding: 15px; font-size: 0.7rem; 
+    text-transform: uppercase; color: #bbb; border-bottom: 1px solid var(--border-color);
+}
+.grades-table td { padding: 18px 15px; border-bottom: 1px solid var(--border-color); font-size: 0.9rem; }
+.grades-table tr:last-child td { border-bottom: none; }
+
+.grade-badge {
+    padding: 5px 12px; border-radius: 8px; font-weight: 800; font-size: 0.75rem;
+    display: inline-block;
+}
+.grade-a { background: #ecfdf5; color: var(--success); }
+.grade-b { background: #fff7ed; color: #d97706; }
+
+/* Chart Card */
+.chart-card {
+    background: white; border-radius: 24px; padding: 30px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.03); border: 1px solid var(--border-color);
+}
+.chart-title { font-size: 1rem; font-weight: 800; margin-bottom: 20px; display: flex; align-items: center; gap: 10px; }
+
+/* ================= PRINT STYLES ================= */
+@media print {
+    .sidebar, .back-nav, .print-btn, .logout-container, .nav-label {
+        display: none !important;
+    }
+    body { background: white !important; }
+    .main-content { padding: 0; margin: 0; width: 100%; max-width: 100%; }
+    .results-container, .chart-card, .stat-box {
+        box-shadow: none !important;
+        border: 1px solid #eee !important;
+        page-break-inside: avoid;
+    }
+    .grade-badge {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+}
+
+@media(max-width: 900px) {
+    .stats-strip { flex-direction: column; }
+    .sidebar { display: none; }
+}
+</style>
+</head>
+<body>
+
+<div class="sidebar">
+    <div class="sidebar-card">
+        <div class="profile-section">
+            <div class="profile-img"><img src="images/image3.jpg" alt="Profile"></div>
+            <p style="margin:0; font-weight:700;">Go Youn-Jung</p>
+            <p style="margin:0; font-size:0.8rem; color:var(--text-sub);">IT260 Student</p>
+        </div>
+
+        <div class="nav-label">Academic</div>
+        <a href="dashboard.html" class="menu-card"><i class="bi bi-grid-fill"></i>Dashboard</a>
+        <a href="courseoutline.html" class="menu-card"><i class="bi bi-bar-chart"></i>Course Outline</a>
+        
+        <div class="nav-label">Services</div>
+        <a href="https://engage.mit.edu/login_only" class="menu-card"><i class="bi bi-envelope"></i>Email Student</a>
+        <a href="studentcard.html" class="menu-card"><i class="bi bi-person-badge"></i>Student Card</a>
+        <a href="applyleave.html" class="menu-card"><i class="bi bi-calendar-event"></i>Apply Leave</a>
+
+        <div class="logout-container">
+            <a href="logout.html" class="logout-btn"><i class="bi bi-box-arrow-left"></i> Log out</a>
+        </div>
+    </div>
+</div>
+
+<div class="main-content">
+    <div class="back-nav">
+        <a href="eacademic.html" class="back-link">
+            <i class="bi bi-arrow-left"></i> Back to E-Academic Hub
+        </a>
+    </div>
+
+    <div class="header">
+        <h1>Grades & Results</h1>
+        <img src="images/image2.png" class="mit-logo" alt="MIT Logo">
+    </div>
+
+    <div class="stats-strip">
+        <div class="stat-box">
+            <span class="stat-label">Cumulative GPA</span>
+            <span class="stat-value">3.85 / 4.00</span>
+        </div>
+        <div class="stat-box">
+            <span class="stat-label">Credits Earned</span>
+            <span class="stat-value">45.0 Units</span>
+        </div>
+        <div class="stat-box">
+            <span class="stat-label">Status</span>
+            <span class="stat-value" style="color: #22c55e;">Excellent Standing</span>
+        </div>
+    </div>
+
+    <div class="results-container">
+        <div class="table-header-actions">
+            <h3 class="table-title">Academic Transcript (Current)</h3>
+            <button onclick="window.print()" class="print-btn">
+                <i class="bi bi-printer"></i> Print Transcript
+            </button>
+        </div>
+        <table class="grades-table">
+            <thead>
+                <tr>
+                    <th>Semester</th>
+                    <th>Code</th>
+                    <th>Subject Description</th>
+                    <th>Credits</th>
+                    <th>Grade</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>Sem 1</td><td><b>IT101</b></td><td>Introduction to IT</td><td>3.0</td><td><span class="grade-badge grade-a">A</span></td></tr>
+                <tr><td>Sem 1</td><td><b>IT102</b></td><td>Computer Fundamentals</td><td>3.0</td><td><span class="grade-badge grade-b">B+</span></td></tr>
+                <tr><td>Sem 2</td><td><b>IT202</b></td><td>Database Management Systems</td><td>3.0</td><td><span class="grade-badge grade-a">A</span></td></tr>
+                <tr><td>Sem 3</td><td><b>IT301</b></td><td>Advanced Web Development</td><td>3.0</td><td><span class="grade-badge grade-a">A-</span></td></tr>
+                <tr><td>Sem 3</td><td><b>MA202</b></td><td>Discrete Mathematics</td><td>3.0</td><td><span class="grade-badge grade-b">B</span></td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="chart-card">
+        <h3 class="chart-title"><i class="bi bi-bar-chart-fill"></i> Subject Performance Distribution</h3>
+        <div style="height: 300px;">
+            <canvas id="academicChart"></canvas>
+        </div>
+    </div>
+</div>
+
+<script>
+// Chart Setup
+const ctx = document.getElementById('academicChart').getContext('2d');
+const gradient = ctx.createLinearGradient(0, 0, 0, 400);
+gradient.addColorStop(0, '#eb7c6e');
+gradient.addColorStop(1, 'rgba(235, 124, 110, 0.1)');
+
+new Chart(ctx, {
+    type: 'bar',
+    data: {
+        labels: ['Intro IT','Comp Fund','Database','Web Dev','Discrete Math'],
+        datasets: [{
+            data: [92, 78, 88, 90, 75],
+            backgroundColor: gradient,
+            borderRadius: 12,
+            borderSkipped: false,
+            barThickness: 45
+        }]
+    },
+    options: {
+        maintainAspectRatio: false,
+        plugins: { 
+            legend: { display: false },
+            tooltip: {
+                backgroundColor: '#2d2d2d',
+                titleFont: { size: 14 },
+                bodyFont: { size: 13 },
+                padding: 12,
+                cornerRadius: 10
+            }
+        },
+        scales: {
+            y: { 
+                beginAtZero: true, 
+                max: 100, 
+                grid: { color: '#f0f0f0', drawBorder: false },
+                ticks: { font: { size: 10, weight: '600' } }
+            },
+            x: { 
+                grid: { display: false },
+                ticks: { font: { size: 11, weight: '600' } }
+            }
+        }
+    }
+});
+</script>
+</body>
+</html>

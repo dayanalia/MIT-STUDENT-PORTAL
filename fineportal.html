@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fine Portal | MIT Student Portal</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+<link rel="stylesheet" href="fineportal.css">
+
+<style>
+:root {
+    --bg-color:#f4f1ee;
+    --card-bg:#ffffff;
+    --accent:#eb7c6e;
+    --accent-light:#fff5f4;
+    --text-main:#2d2d2d;
+    --text-sub:#757575;
+    --sidebar-width: 280px;
+    --border-color: #f0ece8;
+    --danger: #ef4444;
+    --success: #22c55e;
+}
+
+body {
+    margin:0;
+    font-family:'Segoe UI', Roboto, sans-serif;
+    background: var(--bg-color);
+    display:flex;
+    color: var(--text-main);
+    min-height: 100vh;
+}
+
+/* ================= SIDEBAR ================= */
+.sidebar { width: var(--sidebar-width); flex-shrink: 0; padding: 20px; }
+.sidebar-card {
+    position: sticky; top: 20px; height: calc(100vh - 40px);
+    background: var(--card-bg); border-radius: 24px; padding: 30px 20px;
+    display: flex; flex-direction: column; box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    box-sizing: border-box;
+}
+.profile-section { text-align: center; margin-bottom: 10px; }
+.profile-img {
+    width: 85px; height: 85px; border-radius: 50%; 
+    margin: 0 auto 15px; border: 2px solid var(--accent); padding: 3px; background: #fff;
+}
+.profile-img img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
+.nav-label { font-size: 0.7rem; font-weight: 800; color: #bbb; text-transform: uppercase; margin: 25px 0 10px 10px; letter-spacing: 1px;}
+.menu-card { 
+    text-decoration: none; padding: 12px 18px; border-radius: 12px; 
+    display: flex; align-items: center; gap: 12px; font-weight: 600; 
+    font-size: 0.9rem; color: var(--text-sub); transition: 0.2s; margin-bottom: 2px;
+}
+.menu-card:hover { color: var(--accent); background: var(--accent-light); }
+.menu-card.active { background: var(--accent); color: white; }
+.logout-btn { margin-top: auto; padding: 12px; border-radius: 12px; background: #f9f9f9; font-weight: 700; text-decoration: none; color: #cc4444; display: flex; justify-content: center; gap: 8px; }
+
+/* ================= MAIN CONTENT ================= */
+.main-content { flex: 1; padding: 40px; max-width: 1100px; margin: 0 auto; }
+
+.header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; }
+.header h1 { margin: 0; font-size: 1.8rem; font-weight: 800; }
+.mit-logo { width: 140px; }
+
+.back-link {
+    text-decoration: none; color: var(--text-sub); font-size: 0.85rem; font-weight: 700;
+    display: inline-flex; align-items: center; gap: 8px; margin-bottom: 20px; transition: 0.3s;
+}
+.back-link:hover { color: var(--accent); transform: translateX(-5px); }
+
+/* Balance Card */
+.balance-hero {
+    background: linear-gradient(135deg, #2d2d2d, #1a1a1a);
+    color: white; border-radius: 24px; padding: 40px;
+    margin-bottom: 30px; display: flex; align-items: center; justify-content: space-between;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+}
+.balance-info p { margin: 0; opacity: 0.7; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px; }
+.balance-info h2 { margin: 10px 0 0 0; font-size: 2.5rem; font-weight: 800; }
+
+/* Table Container */
+.fine-card {
+    background: white; border-radius: 24px; padding: 30px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.03); border: 1px solid var(--border-color);
+}
+
+.info-alert {
+    background: #fffbeb; border-radius: 12px; padding: 15px;
+    color: #92400e; font-size: 0.85rem; font-weight: 600;
+    display: flex; align-items: center; gap: 10px; margin-bottom: 25px;
+}
+
+.fine-table { width: 100%; border-collapse: collapse; }
+.fine-table th {
+    text-align: left; padding: 15px; font-size: 0.7rem; 
+    text-transform: uppercase; color: #bbb; border-bottom: 1px solid var(--border-color);
+}
+.fine-table td { padding: 20px 15px; border-bottom: 1px solid var(--border-color); font-size: 0.95rem; }
+.fine-table tr:last-child td { border-bottom: none; }
+
+/* Badges */
+.status-pill {
+    padding: 6px 12px; border-radius: 8px; font-weight: 800; font-size: 0.7rem;
+    text-transform: uppercase; display: inline-block;
+}
+.unpaid { background: #fef2f2; color: var(--danger); }
+.paid { background: #f0fdf4; color: var(--success); }
+
+.pay-btn {
+    background: var(--text-main); color: white; border: none; padding: 10px 20px;
+    border-radius: 10px; font-weight: 700; font-size: 0.85rem; cursor: pointer; transition: 0.3s;
+}
+.pay-btn:hover { background: var(--accent); transform: translateY(-2px); box-shadow: 0 5px 15px rgba(235, 124, 110, 0.3); }
+
+/* ================= MODAL ================= */
+#paymentModal {
+    display:none; position:fixed; inset:0; background:rgba(0,0,0,0.6);
+    backdrop-filter: blur(8px); align-items:center; justify-content:center; z-index: 2000;
+}
+.modal-box {
+    background:white; padding:40px; border-radius:28px; width:400px;
+    text-align:center; box-shadow:0 25px 50px rgba(0,0,0,0.3);
+}
+.modal-icon {
+    width: 70px; height: 70px; background: var(--accent-light); color: var(--accent);
+    border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    font-size: 2rem; margin: 0 auto 20px;
+}
+
+.confirm-btn { background: var(--accent); color: white; width: 100%; padding: 15px; border: none; border-radius: 14px; font-weight: 700; margin-bottom: 12px; cursor: pointer; transition: 0.3s; }
+.cancel-btn { background: #f1f5f9; color: var(--text-sub); width: 100%; padding: 15px; border: none; border-radius: 14px; font-weight: 700; cursor: pointer; }
+
+@media(max-width:900px){
+    .sidebar { display: none; }
+    .balance-hero { flex-direction: column; text-align: center; gap: 20px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="sidebar">
+    <div class="sidebar-card">
+        <div class="profile-section">
+            <div class="profile-img"><img src="images/image3.jpg" alt="Profile"></div>
+            <p style="margin:0; font-weight:700;">Go Youn-Jung</p>
+            <p style="margin:0; font-size:0.8rem; color:var(--text-sub);">IT260 Student</p>
+        </div>
+
+        <div class="nav-label">Academic</div>
+        <a href="dashboard.html" class="menu-card"><i class="bi bi-grid-fill"></i>Dashboard</a>
+        <a href="courseoutline.html" class="menu-card"><i class="bi bi-bar-chart"></i>Course Outline</a>
+        
+        <div class="nav-label">Services</div>
+        <a href="https://engage.mit.edu/login_only" class="menu-card"><i class="bi bi-envelope"></i>Email Student</a>
+        <a href="studentcard.html" class="menu-card"><i class="bi bi-person-badge"></i>Student Card</a>
+        <a href="applyleave.html" class="menu-card"><i class="bi bi-calendar-event"></i>Apply Leave</a>
+
+        <a href="logout.html" class="logout-btn"><i class="bi bi-box-arrow-left"></i> Log out</a>
+    </div>
+</div>
+
+<div class="main-content">
+    <a href="dashboard.html" class="back-link"><i class="bi bi-arrow-left"></i> Back to Dashboard</a>
+
+    <div class="header">
+        <div>
+            <h1>Financial Portal</h1>
+            <p style="color: var(--text-sub); margin: 5px 0 0 0; font-size: 0.95rem;">Manage your university dues and penalties.</p>
+        </div>
+        <img src="images/image2.png" class="mit-logo" alt="MIT Logo">
+    </div>
+
+    <div class="balance-hero">
+        <div class="balance-info">
+            <p>Total Outstanding Balance</p>
+            <h2 id="totalValueHero">RM 35.00</h2>
+        </div>
+        <i class="bi bi-credit-card-2-front" style="font-size: 4rem; opacity: 0.2;"></i>
+    </div>
+
+    <div class="fine-card">
+        <div class="info-alert">
+            <i class="bi bi-info-circle-fill"></i>
+            Receipts are generated instantly after payment and sent to your student email.
+        </div>
+
+        <table class="fine-table">
+            <thead>
+                <tr>
+                    <th>Ref ID</th>
+                    <th>Penalty Description</th>
+                    <th>Issue Date</th>
+                    <th>Amount</th>
+                    <th>Status</th>
+                    <th style="text-align: right;">Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><code style="color:var(--accent)">#LB-992</code></td>
+                    <td><b>Library Late Return</b><br><small style="color:#aaa">3 Days Overdue</small></td>
+                    <td>12 Mar 2025</td>
+                    <td>RM 10.00</td>
+                    <td><span class="status-pill unpaid">Unpaid</span></td>
+                    <td style="text-align: right;"><button class="pay-btn" onclick="openPayment(this)">Pay Now</button></td>
+                </tr>
+                <tr>
+                    <td><code style="color:var(--accent)">#HV-210</code></td>
+                    <td><b>Hostel Violation</b><br><small style="color:#aaa">Unauthorized Appliance</small></td>
+                    <td>20 Mar 2025</td>
+                    <td>RM 25.00</td>
+                    <td><span class="status-pill unpaid">Unpaid</span></td>
+                    <td style="text-align: right;"><button class="pay-btn" onclick="openPayment(this)">Pay Now</button></td>
+                </tr>
+                <tr>
+                    <td><code style="color:var(--accent)">#UF-005</code></td>
+                    <td><b>University Registration</b><br><small style="color:#aaa">Semester 2 Fees</small></td>
+                    <td>05 Feb 2025</td>
+                    <td>RM 150.00</td>
+                    <td><span class="status-pill paid">Paid</span></td>
+                    <td style="text-align: right;"><span style="color: var(--success); font-weight: 700;"><i class="bi bi-check-all"></i> Cleared</span></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<div id="paymentModal">
+    <div class="modal-box">
+        <div class="modal-icon"><i class="bi bi-shield-lock"></i></div>
+        <h3>Secure Checkout</h3>
+        <p id="paymentInfo" style="font-size: 0.95rem;"></p>
+        <button class="confirm-btn" onclick="confirmPayment()">Pay with Student Wallet</button>
+        <button class="cancel-btn" onclick="closeModal()">Cancel Transaction</button>
+        <p style="font-size: 0.7rem; color: #ccc; margin-top: 20px;">Encrypted by MIT Finance Security Protocol</p>
+    </div>
+</div>
+
+<script>
+let selectedRow;
+let selectedAmount = 0;
+
+function openPayment(btn){
+    selectedRow = btn.closest('tr');
+    const amountText = selectedRow.children[3].innerText;
+    selectedAmount = parseFloat(amountText.replace('RM ', ''));
+
+    document.getElementById('paymentInfo').innerHTML = 
+        `Confirm payment of <b>RM ${selectedAmount.toFixed(2)}</b> for <b>${selectedRow.children[1].querySelector('b').innerText}</b>?`;
+
+    document.getElementById('paymentModal').style.display = 'flex';
+}
+
+function closeModal(){
+    document.getElementById('paymentModal').style.display = 'none';
+}
+
+function confirmPayment(){
+    // Visual Feedback
+    selectedRow.children[4].innerHTML = '<span class="status-pill paid">Paid</span>';
+    selectedRow.children[5].innerHTML = '<span style="color: var(--success); font-weight: 700;"><i class="bi bi-check-all"></i> Cleared</span>';
+
+    // Update Totals
+    const heroTotal = document.getElementById('totalValueHero');
+    let currentTotal = parseFloat(heroTotal.innerText.replace('RM ',''));
+    heroTotal.innerText = `RM ${(currentTotal - selectedAmount).toFixed(2)}`;
+
+    closeModal();
+}
+</script>
+
+</body>
+</html>
